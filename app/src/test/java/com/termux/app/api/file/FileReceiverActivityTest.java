@@ -6,11 +6,15 @@ import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.ConscryptMode;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
+// The Conscrypt native library cannot be loaded on hosts without glibc (for example Termux),
+// where it aborts the test environment setup before the test method runs.
+@ConscryptMode(ConscryptMode.Mode.OFF)
 public class FileReceiverActivityTest {
 
     @Test
